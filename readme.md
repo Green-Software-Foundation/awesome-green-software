@@ -74,9 +74,10 @@ Each entry ends with a kind badge: ![tool](https://img.shields.io/badge/tool-blu
 ### Cloud — Multicloud
 
 - [Carbonifer](https://github.com/carboniferio/carbonifer) - A command-line tool to estimate and control the carbon emissions of cloud infrastructure before it is provisioned. ![tool](https://img.shields.io/badge/tool-blue?style=flat-square)
-- [Cloud Carbon Footprint](https://www.cloudcarbonfootprint.org/) - An open-source cloud energy and carbon emissions measurement tool spanning AWS, Azure, and GCP. ![tool](https://img.shields.io/badge/tool-blue?style=flat-square)
+- [Cloud Carbon Footprint](https://www.cloudcarbonfootprint.org/) - An open-source cloud energy and carbon emissions measurement tool spanning AWS, Azure, and GCP. **unmaintained** ![tool](https://img.shields.io/badge/tool-blue?style=flat-square)
 - [Green Metrics Tool](https://www.green-coding.io/projects/green-metrics-tool/) - A free open-source tool to measure the energy and CO2 consumption of a software architecture. ![tool](https://img.shields.io/badge/tool-blue?style=flat-square)
 - [kube-green](https://github.com/kube-green/kube-green) - An open-source Kubernetes add-on that automatically shuts down selected resources when you do not need them. ![tool](https://img.shields.io/badge/tool-blue?style=flat-square)
+- [SPRUCE](https://github.com/DigitalPebble/spruce) - SPRUCE is an open-source enrichment platform for GreenOps which helps quantify and reduce the environmental impact of cloud computing. ![tool](https://img.shields.io/badge/tool-blue?style=flat-square)
 
 ### Code-Based
 
@@ -110,6 +111,7 @@ Each entry ends with a kind badge: ![tool](https://img.shields.io/badge/tool-blu
 
 ### General Purpose — Energy
 
+- [Aspen](https://aspen.digitalpebble.com/) - Estimate the energy use, carbon emissions and water consumption of GitHub Actions, for one repository or a whole organisation. ![tool](https://img.shields.io/badge/tool-blue?style=flat-square)
 - [CEEMS](https://ceems-dev.github.io/ceems/) - The Compute Energy and Emissions Monitoring Stack: energy and equivalent emissions alongside performance, I/O, and network metrics for SLURM, OpenStack, and Kubernetes workloads. ![tool](https://img.shields.io/badge/tool-blue?style=flat-square)
 - [CO2Scope](https://www.easyvirt.com/en/co2scope-reduce-the-carbon-footprint-of-it-services/) - A commercial solution monitoring the real-time CO2 emissions of IT services, virtual machines, and servers. ![co](https://img.shields.io/badge/co-555?style=flat-square)
 - [Eco-CI](https://github.com/green-coding-solutions/eco-ci-energy-estimation) - A plugin for GitHub Actions and GitLab that measures CI runs and estimates their energy use. ![tool](https://img.shields.io/badge/tool-blue?style=flat-square)
