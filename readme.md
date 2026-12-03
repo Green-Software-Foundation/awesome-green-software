@@ -115,6 +115,7 @@ Each entry ends with a kind badge: ![tool](https://img.shields.io/badge/tool-blu
 - [GreenScheduled](https://github.com/carbonintensityio/green-scheduler) - An Apache-2.0 Java library adding a `@GreenScheduled` annotation for Spring Boot and Quarkus that shifts jobs to the lowest-carbon hour in a window using the carbonintensity.io API. ![tool](https://img.shields.io/badge/tool-blue?style=flat-square)
 - [PSElectricityMaps](https://github.com/cloudyspells/PSElectricityMaps) - A PowerShell module for retrieving current power grid carbon emissions data with a free Electricity Maps or CO2signal account. ![tool](https://img.shields.io/badge/tool-blue?style=flat-square)
 - [PSWattTime](https://github.com/cloudyspells/PSWattTime) - A PowerShell module for retrieving current power grid carbon emissions data with a free WattTime.org account. ![tool](https://img.shields.io/badge/tool-blue?style=flat-square)
+- [UK Carbon Intensity Grid MCP](https://github.com/theluckystrike/uk-carbon-intensity-grid-mcp) - An open-source MCP server wrapping the UK National Grid ESO Carbon Intensity API for real-time grid emissions, 48-hour forecasts, regional intensity, and generation fuel mix without API keys (live endpoint at https://uk-carbon-intensity-grid-mcp.lipmichal.workers.dev/mcp). ![tool](https://img.shields.io/badge/tool-blue?style=flat-square)
 
 ### General Purpose — Energy
 
