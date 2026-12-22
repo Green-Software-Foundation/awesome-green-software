@@ -43,21 +43,6 @@ const algolia = algoliasearch(
 
 const NOTION_DATABASE_ID = "181456c07cab80cca6c9d134d79ee08b";
 const ALGOLIA_INDEX_NAME = "Green_Software";
-const ALGOLIA_INDEX_SETTINGS = {
-  attributesForFaceting: ['Category', 'Tags'],
-  // Breaks ties between equally relevant records, so browsing without a
-  // search query lists resources alphabetically.
-  customRanking: ['asc(sortName)'],
-};
-
-// Ignore case, accents and leading punctuation when sorting by name
-function toSortName(name) {
-  return name
-    .normalize('NFD')
-    .replace(/\p{M}/gu, '')
-    .replace(/^[^\p{L}\p{N}]+/u, '')
-    .toLowerCase();
-}
 
 console.log("Starting Notion to Algolia sync...");
 
@@ -165,7 +150,6 @@ function transformNotionData(notionPages) {
       GitHub: formatUrl(page.properties['GitHub URL']?.url || ''),  // Use correct property name
       URL: formatUrl(page.properties['URL']?.url || '')
     };
-    transformed.sortName = toSortName(transformed.Name);
 
     console.log("\nTransformed data verification:");
     console.log("Raw Tag:", page.properties['Tags']?.select);
@@ -192,7 +176,7 @@ async function updateAlgoliaIndex(data) {
 
     if (!available.includes(ALGOLIA_INDEX_NAME)) {
       console.log(`Index '${ALGOLIA_INDEX_NAME}' not found. Creating it now...`);
-      await index.setSettings(ALGOLIA_INDEX_SETTINGS);
+      await index.setSettings({ attributesForFaceting: ['Category', 'Tags'] });
 
       if (data.length === 0) {
         console.log(`Index '${ALGOLIA_INDEX_NAME}' created with no initial records.`);
@@ -208,8 +192,10 @@ async function updateAlgoliaIndex(data) {
     throw error;
   }
 
-  // Configure facets and the default sort order
-  await index.setSettings(ALGOLIA_INDEX_SETTINGS);
+  // Configure the index settings to include Tags as a facet
+  await index.setSettings({
+    attributesForFaceting: ['Category', 'Tags']
+  });
   
   // Get all records from Algolia
   const existingRecords = [];
