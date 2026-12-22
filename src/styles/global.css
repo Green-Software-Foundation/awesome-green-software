@@ -1,6 +1,55 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: "Nunito Sans", sans-serif;
+
+  --color-primary-darkest-2: var(--primary-darkest-2);
+  --color-primary-darkest: var(--primary-darkest);
+  --color-primary-darker: var(--primary-darker);
+  --color-primary-dark: var(--primary-dark);
+  --color-primary: var(--primary);
+  --color-primary-light: var(--primary-light);
+  --color-primary-lighter: var(--primary-lighter);
+  --color-primary-lightest-2: var(--primary-lightest-2);
+  --color-primary-lightest-1: var(--primary-lightest-1);
+  --color-accent-darker: var(--accent-darker);
+  --color-accent-dark: var(--accent-dark);
+  --color-accent: var(--accent);
+  --color-accent-light: var(--accent-light);
+  --color-accent-lighter: var(--accent-lighter);
+  --color-accent-lightest-2: var(--accent-lightest-2);
+  --color-accent-lightest-1: var(--accent-lightest-1);
+  --color-gray-darker: var(--gray-darker);
+  --color-gray-dark: var(--gray-dark);
+  --color-gray: var(--gray);
+  --color-gray-light: var(--gray-light);
+  --color-gray-lighter: var(--gray-lighter);
+  --color-gray-lightest-2: var(--gray-lightest-2);
+  --color-gray-lightest-1: var(--gray-lightest-1);
+  --color-greige: var(--greige);
+  --color-black: var(--black);
+  --color-border: var(--border);
+
+  --animate-accordion-down: accordion-down 200ms ease-out;
+  --animate-accordion-up: accordion-up 200ms ease-out;
+
+  @keyframes accordion-down {
+    from {
+      height: 0;
+    }
+    to {
+      height: var(--radix-accordion-content-height);
+    }
+  }
+  @keyframes accordion-up {
+    from {
+      height: var(--radix-accordion-content-height);
+    }
+    to {
+      height: 0;
+    }
+  }
+}
 
 @font-face {
   font-family: "Nunito Sans";
@@ -57,6 +106,10 @@
 }
 
 @layer base {
+  * {
+    @apply border-border;
+  }
+
   html {
     scroll-behavior: smooth;
   }
@@ -66,16 +119,20 @@
     overflow-wrap: break-word;
   }
 
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+
   :focus-visible {
     @apply outline outline-2 outline-offset-2 outline-primary;
   }
 }
 
-@layer components {
-  .container {
-    @apply mx-auto w-full max-w-screen-2xl px-[5%];
-  }
+@utility container {
+  @apply mx-auto w-full max-w-screen-2xl px-[5%];
+}
 
+@layer components {
   .btn {
     @apply inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg px-4 py-2 text-sm font-semibold transition-colors;
   }

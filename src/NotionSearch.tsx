@@ -37,7 +37,7 @@ const DEFAULT_PLACEHOLDER_IMAGE = withBase('/placeholder.png');
 
 // Sub-components
 const ItemImage: React.FC<{ src: string; alt: string }> = ({ src, alt }) => (
-  <div className="rounded-full overflow-hidden flex-shrink-0 h-12 w-12 border bg-white">
+  <div className="rounded-full overflow-hidden shrink-0 h-12 w-12 border bg-white">
     <img
       className="w-full h-full object-cover"
       src={src || DEFAULT_PLACEHOLDER_IMAGE}
@@ -196,7 +196,7 @@ const NotionSearch: React.FC = () => {
 
       {selectedHit && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#002625]/60 px-4 py-8"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-primary-darkest-2/60 px-4 py-8"
           role="dialog"
           aria-modal="true"
         >
