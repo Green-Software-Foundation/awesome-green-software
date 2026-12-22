@@ -2,7 +2,7 @@
 
 > Research, tools, code, libraries, and training for building applications that emit less carbon into our atmosphere.
 
-An [awesome list](https://awesome.re) created and managed by the [Open Source Working Group](https://directory.greensoftware.foundation/working-groups/software-wg/) in the [Green Software Foundation](https://greensoftware.foundation).
+An [awesome list](https://awesome.re) created and managed by the [Software Standards Working Group](https://directory.greensoftware.foundation/working-groups/software-wg/) in the [Green Software Foundation](https://greensoftware.foundation).
 
 Every entry is a link with a one-line summary: what it does, and the number behind it where one exists. Tooling comes first, grouped by what it measures — AI workloads, a cloud provider, source code, an operating system, a website. Then the organizations doing the work, the courses and books to learn from, and the research the whole field rests on.
 
@@ -188,7 +188,7 @@ Each entry ends with a kind badge: ![tool](https://img.shields.io/badge/tool-blu
 - [Digital Emissions](https://www.digitalemissions.org) - A US 501(c)(3) nonprofit focused on responsible, green, and ethical AI, publishing educational resources, digital carbon footprint simulators, and a sustainability learning platform. ![org](https://img.shields.io/badge/org-555?style=flat-square)
 - [Green Code Initiative](https://green-code-initiative.org) - A France-based open-source community of 36 repositories maintaining Creedengo, a set of SonarQube plugins flagging eco-design rule violations in Java, Python, and PHP. ([GitHub](https://github.com/green-code-initiative)) ![org](https://img.shields.io/badge/org-555?style=flat-square)
 - [Green Software Design](https://www.greensoftwaredesign.com/en/) - A German association, Bundesverband Green Software e.V., uniting companies and research institutes, offering the Green Software Expertyzer assessment tool and a Green Software Design certification label. ![org](https://img.shields.io/badge/org-555?style=flat-square)
-- [Green Software Foundation](https://greensoftware.foundation) - A Linux Foundation-affiliated nonprofit of over 100 member organizations publishing green software standards, including the ISO-certified Software Carbon Intensity specification, plus free practitioner training. ![org](https://img.shields.io/badge/org-555?style=flat-square)
+- [Green Software Foundation](https://greensoftware.foundation) - A Linux Foundation-affiliated nonprofit of 80 member organizations publishing green software standards, including the ISO-certified Software Carbon Intensity specification, plus free practitioner training. ![org](https://img.shields.io/badge/org-555?style=flat-square)
 - [Roll the Cloud](https://rtc.eco/) - A US 501(c)(3) nonprofit building low-carbon software tools, plus community gardens and awareness apparel about technology's environmental footprint. ![org](https://img.shields.io/badge/org-555?style=flat-square)
 - [SustainableIT.org](https://www.sustainableIT.org) - A 501(c)(6) trade association of 70+ member organizations led by technology executives, publishing IT sustainability standards covering 240 ESG topics and metrics. ![org](https://img.shields.io/badge/org-555?style=flat-square)
 - [Team for the Planet](https://team-planet.com/) - A French nonprofit with 133,000 shareholders that has raised €41 million to create and fund companies deploying climate innovations, with 14 deployed so far. ![org](https://img.shields.io/badge/org-555?style=flat-square)
@@ -360,12 +360,12 @@ Contributions are welcome. To get started:
    ```
 5. **Open a pull request against `dev`.**
 
-Please ensure your contributions align with the [Code of Conduct](code-of-conduct.md) and the [Contributing Guidelines](contributing.md).
+Before submitting, check that your entry meets the [inclusion criteria](contributing.md#inclusion-criteria). Please ensure your contributions align with the [Code of Conduct](code-of-conduct.md) and the [Contributing Guidelines](contributing.md).
 
 ### License
 
-This project is licensed under the [MIT License](license).
+Source code in this repository is licensed under the MIT License. All other materials, including this list, are provided under the separate terms set out in the [license file](license).
 
 ### Contact
 
-For any inquiries or support, please reach out to [ags@digitalemissions.org](mailto:ags@digitalemissions.org).
+For any inquiries or support, please reach out to [awesome-gs@greensoftware.foundation](mailto:awesome-gs@greensoftware.foundation).
