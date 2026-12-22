@@ -39,6 +39,7 @@ const DEFAULT_PLACEHOLDER_IMAGE = withBase('/placeholder.png');
 const ItemImage: React.FC<{ src: string; alt: string }> = ({ src, alt }) => (
   <div className="rounded-full overflow-hidden shrink-0 h-12 w-12 border bg-white">
     <img
+      loading="lazy"
       className="w-full h-full object-cover"
       src={src || DEFAULT_PLACEHOLDER_IMAGE}
       alt={alt}
@@ -148,7 +149,7 @@ const NotionSearch: React.FC = () => {
       future={{ preserveSharedStateOnUnmount: true }}
     >
 
-      <Configure hitsPerPage={12} />
+      <Configure hitsPerPage={120} />
       <div className="container pb-16 md:pb-20">
         <SearchBox
           placeholder="Search Resources..."
