@@ -148,7 +148,7 @@ const NotionSearch: React.FC = () => {
       future={{ preserveSharedStateOnUnmount: true }}
     >
 
-      <Configure hitsPerPage={6} />
+      <Configure hitsPerPage={12} />
       <div className="container pb-16 md:pb-20">
         <SearchBox
           placeholder="Search Resources..."
