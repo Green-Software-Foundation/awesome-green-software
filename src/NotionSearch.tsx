@@ -1,15 +1,14 @@
 // External dependencies
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   InstantSearch,
   SearchBox,
   Hits,
   Configure,
-  RefinementList,
   Pagination
 } from 'react-instantsearch';
 import algoliasearch from 'algoliasearch/lite';
-import { FaGithub, FaLink } from 'react-icons/fa';
+import { FaGithub, FaLink, FaSearch, FaTimes } from 'react-icons/fa';
 import Filters from './components/Filters';
 import { withBase } from './lib/paths';
 import moment from 'moment';
@@ -38,7 +37,7 @@ const DEFAULT_PLACEHOLDER_IMAGE = withBase('/placeholder.png');
 
 // Sub-components
 const ItemImage: React.FC<{ src: string; alt: string }> = ({ src, alt }) => (
-  <div className="rounded-full overflow-hidden flex-shrink-0 h-12 w-12 border-gray-200">
+  <div className="rounded-full overflow-hidden flex-shrink-0 h-12 w-12 border bg-white">
     <img
       className="w-full h-full object-cover"
       src={src || DEFAULT_PLACEHOLDER_IMAGE}
@@ -53,7 +52,7 @@ const TopicTags: React.FC<{ topics: string[] }> = ({ topics }) => (
     {topics?.sort((a, b) => a.localeCompare(b))?.map((topic, index) => (
       <span 
         key={index} 
-        className="inline-block bg-green-100 rounded-full px-3 py-1 text-xs font-semibold text-green-800"
+        className="inline-block rounded-full bg-accent-lighter px-3 py-1 text-xs font-semibold text-primary-dark"
       >
         {topic}
       </span>
@@ -63,48 +62,50 @@ const TopicTags: React.FC<{ topics: string[] }> = ({ topics }) => (
 
 const ItemHitComponent: React.FC<{ hit: ItemHit; onSelect: (hit: ItemHit) => void }> = ({ hit, onSelect }) => {
   const formattedDate = hit["Date Evaluated"]
-    ? moment(hit["Date Evaluated"]).format('MM/DD/YYYY')
+    ? moment(hit["Date Evaluated"]).format('D MMMM YYYY')
     : 'Date not available';
 
   return (
     <button
       type="button"
       onClick={() => onSelect(hit)}
-      className="group flex h-full w-full flex-col rounded-xl border border-transparent bg-white text-left shadow-sm transition-shadow duration-200 hover:-translate-y-0.5 hover:shadow-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+      className="group flex h-full w-full flex-col rounded-xl border bg-white p-6 text-left shadow-sm transition-shadow hover:shadow-md"
     >
-      <div className="flex-1 p-5 pb-4">
-        <div className="flex items-center mb-3">
+      <div className="flex w-full flex-1 flex-col">
+        <div className="mb-4 flex items-center gap-4">
           <ItemImage src={hit.Media} alt={`${hit.Name} logo`} />
-          <div className="mt-2 ml-4">
-            <h4 className="text-lg font-semibold text-primary-default mb-1">{hit.Name}</h4>
-            <p className="text-sm text-gray-400 font-medium">{formattedDate}</p>
+          <div className="min-w-0">
+            <p className="mb-1 text-xs font-semibold text-primary">{formattedDate}</p>
+            <h3 className="text-lg font-bold leading-tight text-primary-dark transition-colors group-hover:text-primary">{hit.Name}</h3>
           </div>
         </div>
 
-        <p className="text-gray-700 mb-6 line-clamp-3 leading-relaxed">{hit.Description}</p>
+        <p className="mb-6 line-clamp-3 text-sm text-gray-darker">{hit.Description}</p>
 
-        <div className="flex items-center justify-between border-t border-gray-200 pt-4">
-          <div className="flex gap-4">
+        <div className="mt-auto flex items-center justify-between gap-4 border-t pt-4">
+          <div className="flex gap-1">
             {hit.GitHub && (
               <a
                 href={hit.GitHub}
+                aria-label={`${hit.Name} on GitHub`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="p-2 hover:bg-gray-50 rounded-full transition-colors"
+                className="rounded-md p-2 text-gray-darker transition-colors hover:bg-accent-lightest-2 hover:text-primary"
                 onClick={(event) => event.stopPropagation()}
               >
-                <FaGithub className="text-gray-500 hover:text-gray-700 text-lg transition-colors" />
+                <FaGithub className="text-lg" aria-hidden="true" />
               </a>
             )}
             {hit.URL && (
               <a
                 href={hit.URL}
+                aria-label={`${hit.Name} website`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="p-2 hover:bg-gray-50 rounded-full transition-colors"
+                className="rounded-md p-2 text-gray-darker transition-colors hover:bg-accent-lightest-2 hover:text-primary"
                 onClick={(event) => event.stopPropagation()}
               >
-                <FaLink className="text-gray-500 hover:text-gray-700 text-lg transition-colors" />
+                <FaLink className="text-lg" aria-hidden="true" />
               </a>
             )}
           </div>
@@ -116,19 +117,7 @@ const ItemHitComponent: React.FC<{ hit: ItemHit; onSelect: (hit: ItemHit) => voi
 };
 
 const NotionSearch: React.FC = () => {
-  const [isFilterOpen, setIsFilterOpen] = useState(false);
   const [selectedHit, setSelectedHit] = useState<ItemHit | null>(null);
-  const sidebarRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    function handleClickOutside(event: MouseEvent) {
-      if (sidebarRef.current && !sidebarRef.current.contains(event.target as Node)) {
-        setIsFilterOpen(false);
-      }
-    }
-    document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
-  }, []);
 
   useEffect(() => {
     if (!selectedHit) {
@@ -159,102 +148,82 @@ const NotionSearch: React.FC = () => {
       future={{ preserveSharedStateOnUnmount: true }}
     >
 
-
-<div className="container mx-auto px-4 lg:px-16 pb-10">
-  {/* Top Section */}
-  <div className="grid grid-cols-1 md:grid-cols-[auto_1fr]">
-    {/* Top Left Section (Empty) */}
-    <div className="flex">
-      <div className="w-full">
-        {/* Intentionally left empty */}
-      </div>
-    </div>
-
-    {/* Top Right Section */}
-    <div className="flex-grow">
-      <div className="w-full">
-      <SearchBox 
-                placeholder="  Search Resources..." 
-                className="w-full search-input bg-white border border-gray-200 rounded-full focus:outline-none focus:ring-2 focus:ring-primary shadow-sm hover:shadow-md transition-shadow duration-300 text-lg"
-                submitIconComponent={() => (
-                  <div className="absolute left-1 top-1/2 transform -translate-y-1/2">
-                    <svg className="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-                    </svg>
-                  </div>
-                )}
-                loadingIconComponent={() => null}
-                resetIconComponent={() => null}
-                
-              />
-      </div>
-    </div>
-  </div>
-
-  {/* Bottom Section */}
-  <div className="grid grid-cols-1 md:grid-cols-[auto_1fr] gap-6">
-    {/* Bottom Left Section */}
-    <div className="flex">
-      <div className="w-auto">
-      <Filters 
-            isFilterOpen={isFilterOpen} 
-            setIsFilterOpen={setIsFilterOpen} 
-            sidebarRef={sidebarRef} 
-          />
-      </div>
-    </div>
-
-    {/* Bottom Right Section */}
-    <div className="flex-grow">
-      <div className="w-full">
       <Configure hitsPerPage={6} />
-          <Hits<ItemHit>
-            hitComponent={({ hit }) => (
-              <ItemHitComponent hit={hit} onSelect={setSelectedHit} />
-            )}
-            classNames={{
-              list: "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2",
-              item: "w-auto bg-white rounded-lg shadow-md p-4 pb-1 hover:shadow-lg transition-shadow border-none"
-            }}
-          />
-          <Pagination 
-      className="mt-6" 
-      padding={2} 
-      showFirst={false} 
-      showLast={false} 
-    />
- </div>
+      <div className="container pb-16 md:pb-20">
+        <SearchBox
+          placeholder="Search Resources..."
+          classNames={{
+            root: 'mb-6 lg:mb-8',
+            form: 'relative',
+            input: 'w-full appearance-none rounded-lg border border-greige bg-white py-3 pl-12 pr-12 text-base text-primary-dark shadow-sm placeholder:text-gray-darker [&::-webkit-search-cancel-button]:hidden',
+            submit: 'absolute inset-y-0 left-0 flex w-12 items-center justify-center text-gray-darker hover:text-primary',
+            reset: '[&[hidden]]:hidden absolute inset-y-0 right-0 flex w-12 items-center justify-center text-gray-darker hover:text-primary',
+            loadingIndicator: 'hidden',
+          }}
+          submitIconComponent={() => <FaSearch aria-hidden="true" />}
+          resetIconComponent={() => <FaTimes aria-hidden="true" />}
+        />
+
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-[16rem_minmax(0,1fr)] lg:gap-8">
+          <Filters />
+
+          <div>
+            <Hits<ItemHit>
+              hitComponent={({ hit }) => (
+                <ItemHitComponent hit={hit} onSelect={setSelectedHit} />
+              )}
+              classNames={{
+                list: 'grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3',
+                item: 'min-w-0',
+              }}
+            />
+            <Pagination
+              padding={2}
+              showFirst={false}
+              showLast={false}
+              classNames={{
+                root: 'mt-12',
+                noRefinementRoot: 'hidden',
+                list: 'flex flex-wrap items-center justify-center gap-2',
+                link: 'block rounded-lg border bg-white px-4 py-2 text-sm font-bold text-primary transition-colors hover:bg-primary hover:text-white',
+                selectedItem: '[&>a]:border-primary [&>a]:bg-primary [&>a]:text-white',
+                disabledItem: '[&>span]:block [&>span]:cursor-not-allowed [&>span]:rounded-lg [&>span]:border [&>span]:bg-gray-light [&>span]:px-4 [&>span]:py-2 [&>span]:text-sm [&>span]:font-bold [&>span]:text-gray-darker',
+              }}
+            />
+          </div>
+        </div>
+      </div>
 
       {selectedHit && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 px-4 py-8"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#002625]/60 px-4 py-8"
           role="dialog"
           aria-modal="true"
         >
-          <div className="relative w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-2xl bg-white p-6 shadow-2xl">
+          <div className="relative w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-xl border bg-white p-6 shadow-2xl md:p-8">
             <button
               type="button"
               onClick={() => setSelectedHit(null)}
-              className="absolute right-4 top-4 rounded-full bg-gray-100 p-2 text-gray-500 transition hover:bg-gray-200 hover:text-gray-700"
+              className="absolute right-4 top-4 rounded-md p-2 text-gray-darker transition-colors hover:bg-accent-lightest-2 hover:text-primary"
               aria-label="Close details"
             >
-              ✕
+              <FaTimes aria-hidden="true" />
             </button>
 
             <div className="flex flex-col gap-6">
-              <div className="flex items-center gap-4">
+              <div className="flex items-center gap-4 pr-10">
                 <ItemImage src={selectedHit.Media} alt={`${selectedHit.Name} logo`} />
                 <div>
-                  <h2 className="text-2xl font-semibold text-primary-default">{selectedHit.Name}</h2>
+                  <h2 className="text-2xl font-extrabold text-primary">{selectedHit.Name}</h2>
                   {selectedHit["Date Evaluated"] && (
-                    <p className="text-sm text-gray-500">
-                      Evaluated on {moment(selectedHit["Date Evaluated"]).format('MMMM DD, YYYY')}
+                    <p className="text-sm text-gray-darker">
+                      Evaluated on {moment(selectedHit["Date Evaluated"]).format('D MMMM YYYY')}
                     </p>
                   )}
                 </div>
               </div>
 
-              <p className="text-gray-700 leading-relaxed">
+              <p className="leading-relaxed text-black">
                 {selectedHit.Description || 'No description available.'}
               </p>
 
@@ -263,7 +232,7 @@ const NotionSearch: React.FC = () => {
                   {[...(selectedHit.Tags || []), ...(selectedHit.Topics || [])].map((tag, index) => (
                     <span
                       key={`${tag}-${index}`}
-                      className="inline-flex items-center rounded-full bg-green-100 px-3 py-1 text-xs font-semibold text-green-800"
+                      className="inline-flex items-center rounded-full bg-accent-lighter px-3 py-1 text-xs font-semibold text-primary-dark"
                     >
                       {tag}
                     </span>
@@ -277,7 +246,7 @@ const NotionSearch: React.FC = () => {
                     href={selectedHit.GitHub}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-full bg-gray-100 px-4 py-2 text-sm font-medium text-gray-700 transition hover:bg-gray-200"
+                    className="btn btn-outline"
                   >
                     <FaGithub />
                     View on GitHub
@@ -288,7 +257,7 @@ const NotionSearch: React.FC = () => {
                     href={selectedHit.URL}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-full bg-primary px-4 py-2 text-sm font-medium text-white transition hover:bg-primary-dark"
+                    className="btn btn-primary"
                   >
                     <FaLink />
                     Visit Site
@@ -299,9 +268,6 @@ const NotionSearch: React.FC = () => {
           </div>
         </div>
       )}
-    </div>
-  </div>
-</div>
     </InstantSearch>
   );
 };
