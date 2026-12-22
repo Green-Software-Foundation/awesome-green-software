@@ -9,11 +9,10 @@ project you agree to abide by its terms.
 Every entry should meet all of the following:
 
 1. **Directly relevant.** It helps people measure, reduce, or understand the environmental impact of software, or of the hardware and infrastructure that runs it. General renewable energy, home energy, SEO, and web performance products do not qualify unless they address that impact explicitly.
-2. **Reduction before offsetting.** Products whose main purpose is selling carbon offsets, tree planting, or similar compensation do not qualify.
-3. **Transparent claims.** Any tool that reports energy, carbon, or water figures links to a public explanation of how they are calculated, including the main data sources and assumptions.
-4. **Working and maintained.** Links resolve, and new tool submissions show evidence of activity in the past 12 months. Tools already listed that become inactive are marked **unmaintained**, and stay only while they remain useful as a reference.
-5. **One entry per product.** Variants, plugins, and ports of the same product share one entry. A commercial vendor gets one entry in total, and its marketing content is not listed separately.
-6. **Neutral description.** Summaries state what the resource does, in the third person and without promotional language. Aim for one sentence of up to 250 characters.
+2. **Transparent claims.** Any tool that reports energy, carbon, or water figures links to a public explanation of how they are calculated, including the main data sources and assumptions.
+3. **Working and maintained.** Links resolve, and new tool submissions show evidence of activity in the past 12 months. Tools already listed that become inactive are marked **unmaintained**, and stay only while they remain useful as a reference.
+4. **One entry per product.** Variants, plugins, and ports of the same product share one entry. A commercial vendor gets one entry in total, and its marketing content is not listed separately.
+5. **Neutral description.** Summaries state what the resource does, in the third person and without promotional language. Aim for one sentence of up to 250 characters.
 
 If you are affiliated with the resource you are submitting, say so in your pull request. Affiliation does not disqualify an entry.
 
