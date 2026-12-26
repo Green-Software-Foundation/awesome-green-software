@@ -1,6 +1,6 @@
 import { defineConfig } from "astro/config";
 import react from "@astrojs/react";
-import tailwind from "@astrojs/tailwind";
+import tailwindcss from "@tailwindcss/vite";
 
 const isProductionBuild = process.env.NODE_ENV === 'production';
 const hasCustomSite = Boolean(process.env.SITE_URL);
@@ -11,10 +11,9 @@ const site = process.env.SITE_URL ?? (!hasCustomSite && base !== '/' ? `https://
 export default defineConfig({
   site,
   base,
-  integrations: [react(), tailwind({
-    applyBaseStyles: true
-  })],
+  integrations: [react()],
   vite: {
+    plugins: [tailwindcss()],
     envPrefix: ['PUBLIC_', 'ALGOLIA_']
   }
 });
