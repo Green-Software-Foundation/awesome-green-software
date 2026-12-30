@@ -1,90 +1,24 @@
 ---
-import HeaderLink from './HeaderLink.astro';
 import { SITE_TITLE } from '../consts';
 import { withBase } from '../lib/paths';
 ---
 
-<header>
-  <div class="banner">
+<div class="bg-primary-dark px-4 py-2 text-center text-xs text-white">
+  <p class="mx-auto max-w-5xl">
     This project is an incubation project being run inside the Green Software Foundation; as such, we DON'T recommend using it in any critical use case. Incubation projects are experimental, offer no support guarantee, have minimal governance and process, and may be retired at any moment. This project may one day Graduate, in which case this disclaimer will be removed.
+  </p>
+</div>
+<header class="container pt-3">
+  <div class="flex items-center justify-center gap-3 border-b border-primary-lighter pb-3 text-xs md:justify-end">
+    <span>Project By</span>
+    <a href="https://greensoftware.foundation" target="_blank" rel="noopener noreferrer">
+      <img src={withBase('/gsf-logo.svg')} alt="Green Software Foundation" class="h-4 w-auto" />
+    </a>
   </div>
-  <nav>
-    <div class="logo">
-      <a href={withBase('/directory')}>
-        <img src={withBase('/AGS_Logo.svg')} alt={SITE_TITLE} height="100" />
-      </a>
-    </div>
- 
-    <div class="nav-right">
-      <a href={withBase('/contribute')} class="contribute-button">Become a Contributor</a>
-    </div>
-  </nav>
+  <div class="flex items-center justify-between gap-4 py-4">
+    <a href={withBase('/directory')} class="shrink-0">
+      <img src={withBase('/AGS_Logo.svg')} alt={SITE_TITLE} class="-ml-2 h-12 w-auto md:-ml-2.5 md:h-16" />
+    </a>
+    <a href={withBase('/contribute')} class="btn btn-primary">Become a Contributor</a>
+  </div>
 </header>
-
-<style>
-  header {
-    margin: 0;
-    padding: 0;
-    background: rgb(var(--gray-light));
-  }
-  
-  .banner {
-    background-color: #f6ffed;
-    color: #333;
-    padding: 0.75rem;
-    text-align: center;
-    font-size: 0.9em;
-  }
-  
-  nav {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 1rem 2rem;
-    flex-wrap: wrap;
-    gap: 1rem;
-  }
-  
-  .logo img {
-    height: 70px;
-    width: auto;
-  }
-
-  .nav-links {
-    display: flex;
-    gap: 1rem;
-    flex-wrap: wrap;
-  }
-  
-  .contribute-button {
-    background-color: var(--accent);
-    color: white;
-    padding: 0.8rem 1.5rem;
-    border-radius: 0.5rem;
-    text-decoration: none;
-    font-weight: 600;
-    white-space: nowrap;
-    text-align: center;
-  }
-  
-  .contribute-button:hover {
-    background-color: var(--accent-dark);
-  }
-
-  @media (max-width: 768px) {
-    nav {
-      flex-direction: column;
-      padding: 1rem;
-    }
-
-    .nav-links {
-      width: 100%;
-      justify-content: center;
-    }
-
-    .contribute-button {
-      padding: 0.6rem 1rem;
-      font-size: 0.9em;
-    }
-  }
-</style>

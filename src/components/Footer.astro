@@ -1,169 +1,83 @@
 ---
 import { withBase } from '../lib/paths';
 
-const today = new Date();
+const year = new Date().getFullYear();
+
+const sections = [
+  {
+    title: 'Links',
+    links: [
+      { href: withBase('/contribute'), text: 'Submitting an entry to the list' },
+      { href: 'https://greensoftware.foundation/about/', text: 'About GSF' },
+      { href: 'https://github.com/Green-Software-Foundation', text: 'GitHub Repo' },
+    ],
+  },
+  {
+    title: 'Legal',
+    links: [
+      { href: 'https://greensoftware.foundation/policy/trademark/', text: 'Trademark Policy' },
+      { href: 'https://greensoftware.foundation/privacy-policy/', text: 'Privacy Policy' },
+      { href: 'https://greensoftware.foundation/terms-of-use/', text: 'Terms and Conditions' },
+    ],
+  },
+  {
+    title: 'GSF Info',
+    links: [
+      { href: 'https://greensoftware.foundation', text: 'Website' },
+      { href: 'https://twitter.com/gsfcommunity', text: 'Twitter' },
+      { href: 'https://www.linkedin.com/company/green-software-foundation', text: 'LinkedIn' },
+    ],
+  },
+];
 ---
 
-<footer>
-	<!-- Contact Section -->
-	<div class="contact-section">
-		<h2>Need Assistance?</h2>
-		<p>We are more than happy to answer your question and hear your comments.</p>
-		<a href="mailto:awesome-gs@greensoftware.foundation" class="contact-button">Contact Us</a>
-	</div>
+<section class="bg-primary-dark py-16 md:py-20">
+  <div class="container text-center">
+    <h2 class="text-2xl font-extrabold text-white md:text-3xl lg:text-4xl">Need Assistance?</h2>
+    <p class="mx-auto mt-4 max-w-2xl text-base text-white/80">
+      We are more than happy to answer your question and hear your comments.
+    </p>
+    <a href="mailto:awesome-gs@greensoftware.foundation" class="btn btn-primary-invert mt-8">Contact Us</a>
+  </div>
+</section>
 
-	<div class="footer-container">
-		<div class="footer-content">
-			<!-- Logo and Copyright Section -->
-			<div class="footer-section">
-				<img src={withBase('/AGS_Logo.svg')} alt="Awesome Green Software" class="footer-logo" />
-				<p class="copyright-text">
-					Copyright © {today.getFullYear()} Joint Development Foundation Projects, LLC,<br />
-					Green Software Foundation Series
-				</p>
-				<p class="affiliate-text">
-					The Joint Development Foundation Projects, LLC is an affiliate of the Linux Foundation.
-				</p>
-			</div>
+<footer class="bg-primary-darker">
+  <div class="container">
+    <div class="grid grid-cols-1 py-12 md:py-16 lg:grid-cols-[1.5fr_1fr_1fr_1fr] lg:gap-16 lg:py-20">
+      <div class="flex flex-col gap-4">
+        <img
+          src={withBase('/gsf-footer-logo.svg')}
+          alt="Green Software Foundation"
+          class="w-20"
+          width="80"
+          height="81"
+        />
+        <p class="pt-4 text-xs text-white/60">
+          Copyright &copy; {year} Joint Development Foundation Projects, LLC, Green Software Foundation Series
+        </p>
+      </div>
 
-			<!-- Links Section -->
-			<div class="footer-section">
-				<h3>LINKS</h3>
-				<ul>
-					<li><a href={withBase('/contribute')}>Submitting an entry to the list</a></li>
-					<li><a href={withBase('/about')}>About GSF</a></li>
-					<li><a href="https://github.com/Green-Software-Foundation">GitHub Repo</a></li>
-				</ul>
-			</div>
-
-			<!-- Legal Section -->
-			<div class="footer-section">
-				<h3>LEGAL</h3>
-				<ul>
-					<li><a href="https://greensoftware.foundation/policy/trademark/">Trademark Policy</a></li>
-					<li><a href="https://greensoftware.foundation/policy/terms">Privacy Policy</a></li>
-					<li><a href="https://greensoftware.foundation/policy/terms">Terms and Conditions</a></li>
-				</ul>
-			</div>
-
-			<!-- GSF Info Section -->
-			<div class="footer-section">
-				<h3>GSF INFO</h3>
-				<ul>
-					<li><a href="https://greensoftware.foundation">Website</a></li>
-					<li><a href="https://twitter.com/gsfcommunity">Twitter</a></li>
-					<li><a href="https://www.linkedin.com/company/green-software-foundation">LinkedIn</a></li>
-				</ul>
-			</div>
-		</div>
-	</div>
+      {sections.map((section) => (
+        <div class="mt-8 lg:mt-0">
+          <h3 class="relative mb-4 text-xs font-bold text-accent lg:mb-8 lg:after:absolute lg:after:-bottom-2 lg:after:left-0 lg:after:h-1 lg:after:w-6 lg:after:bg-accent">
+            {section.title}
+          </h3>
+          <ul class="flex flex-col gap-4">
+            {section.links.map((link) => (
+              <li>
+                <a href={link.href} class="text-xs text-white/60 transition-colors hover:text-accent">
+                  {link.text}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+    <div class="border-t border-white/10 py-4">
+      <p class="text-center text-xs text-white/60">
+        The Joint Development Foundation Projects, LLC is an affiliate of the Linux Foundation.
+      </p>
+    </div>
+  </div>
 </footer>
-
-<style>
-	.footer-container {
-		background-color: rgb(0, 77, 64);
-		color: white;
-		padding: 4rem 2rem;
-	}
-
-	.footer-content {
-		max-width: 1200px;
-		margin: 0 auto;
-		display: grid;
-		grid-template-columns: 2fr 1fr 1fr 1fr;
-		gap: 2rem;
-	}
-
-	.footer-section {
-		padding: 0 1rem;
-	}
-
-	.footer-logo {
-		width: 300px;
-		height: auto;
-		margin-bottom: 1.5rem;
-	}
-
-	.copyright-text, .affiliate-text {
-		font-size: 0.9rem;
-		line-height: 1.5;
-		color: rgba(255, 255, 255, 0.7);
-		margin-bottom: 1rem;
-	}
-
-	h3 {
-		color: rgb(182, 218, 156);
-		font-size: 1rem;
-		font-weight: 600;
-		margin-bottom: 1.5rem;
-		text-transform: uppercase;
-	}
-
-	ul {
-		list-style: none;
-		padding: 0;
-		margin: 0;
-	}
-
-	li {
-		margin-bottom: 0.75rem;
-	}
-
-	a {
-		color: white;
-		text-decoration: none;
-		font-size: 0.9rem;
-		transition: color 0.2s ease;
-	}
-
-	a:hover {
-		color: rgb(182, 218, 156);
-	}
-
-	@media (max-width: 768px) {
-		.footer-content {
-			grid-template-columns: 1fr;
-			gap: 3rem;
-		}
-
-		.footer-section {
-			padding: 0;
-		}
-	}
-
-	/* Add new styles for the contact section */
-	.contact-section {
-		background-color: rgb(0, 128, 107); /* Lighter green for contrast */
-		color: white;
-		text-align: center;
-		padding: 3rem 2rem;
-	}
-
-	.contact-section h2 {
-		color: white;
-		font-size: 1.75rem;
-		margin-bottom: 1rem;
-	}
-
-	.contact-section p {
-		color: rgba(255, 255, 255, 0.9);
-		margin-bottom: 1.5rem;
-		font-size: 1.1rem;
-	}
-
-	.contact-button {
-		display: inline-block;
-		background-color: white;
-		color: rgb(0, 128, 107);
-		padding: 0.75rem 2rem;
-		border-radius: 8px;
-		text-decoration: none;
-		font-weight: 600;
-		transition: all 0.2s ease;
-	}
-
-	.contact-button:hover {
-		background-color: rgba(255, 255, 255, 0.9);
-		transform: translateY(-2px);
-	}
-</style>

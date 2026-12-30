@@ -27,7 +27,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 18
+          node-version: 22
           cache: 'npm'
           
       - name: Install dependencies
@@ -46,6 +46,7 @@ jobs:
         uses: withastro/action@v2
         with:
           path: .
+          node-version: 22
         env:
           SITE_URL: ${{ secrets.SITE_URL }}
           BASE_PATH: ${{ secrets.BASE_PATH }}
